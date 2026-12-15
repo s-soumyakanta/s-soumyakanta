@@ -51,7 +51,7 @@ export default function SSProjects() {
                       target="_blank"
                       rel="noopener"
                     >
-                      touchtyping.online
+                      www.touchtyping.online
                     </a>
                   </div>
                 </div>
