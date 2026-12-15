@@ -1,0 +1,536 @@
+/* Blog — same matte, hairline frame as Projects and Paribar. The frame is
+   locked to the viewport; everything under the head scrolls inside it. */
+
+.root {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0a0a0a;
+    isolation: isolate;
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+}
+
+.stage {
+    position: relative;
+    z-index: 1;
+    margin: clamp(12px, 3vmin, 34px);
+    height: calc(100dvh - clamp(24px, 6vmin, 68px));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: clamp(0.85rem, 2.4vmin, 1.9rem);
+}
+
+.tick {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+}
+
+.tl {
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.tr {
+    top: -1px;
+    right: -1px;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.bl {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- head ---------- */
+
+.head {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(0.6rem, 1.6vh, 1rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.95rem, min(2.4vw, 2.4vh), 1.35rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: #ededed;
+    text-decoration: none;
+}
+
+.brand:hover,
+.brand:focus-visible {
+    color: #fff;
+    outline: none;
+}
+
+.crumb {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.55rem, 1.1vw, 0.68rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.crumb {
+    text-decoration: none;
+}
+
+.crumb:hover,
+.crumb:focus-visible {
+    color: #fff;
+    outline: none;
+}
+
+/* ---------- body ---------- */
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.4rem, 4vh, 2.4rem);
+    padding-top: clamp(1rem, 3vh, 1.8rem);
+}
+
+@media (min-width: 1200px) {
+    .body {
+        width: 100%;
+        max-width: 1080px;
+        align-self: center;
+    }
+}
+
+.introBlock {
+    flex: none;
+}
+
+.scrollArea {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.4rem, 4vh, 2.4rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.scrollArea::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollArea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollArea::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.scrollArea::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.6rem, min(7vw, 8vh), 3.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: #ededed;
+}
+
+.intro {
+    margin: 0.9rem 0 0;
+    max-width: 46rem;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.85rem, 1.6vw, 1.02rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+
+/* ---------- post list ---------- */
+
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.itemLink {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: clamp(1rem, 2.6vh, 1.4rem) 0.25rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+@media (min-width: 720px) {
+    .itemLink {
+        grid-template-columns: 10rem 1fr;
+        column-gap: 2rem;
+    }
+
+    .itemDate {
+        grid-row: span 3;
+        padding-top: 0.35rem;
+    }
+}
+
+.itemLink:hover,
+.itemLink:focus-visible {
+    background: rgba(255, 255, 255, 0.03);
+    outline: none;
+}
+
+.itemDate,
+.meta,
+.tag {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.6rem, 1.1vw, 0.68rem);
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.itemTitle {
+    margin: 0;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #ededed;
+}
+
+.itemLink:hover .itemTitle,
+.itemLink:focus-visible .itemTitle {
+    color: #fff;
+}
+
+.itemDesc {
+    margin: 0;
+    max-width: 44rem;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.draft {
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px dashed rgba(255, 255, 255, 0.45);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.empty {
+    margin: 0;
+    padding: 1.4rem 0.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- post ---------- */
+
+.article {
+    width: 100%;
+    max-width: 44rem;
+}
+
+.postHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-bottom: clamp(1.2rem, 3vh, 1.8rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.postTitle {
+    margin: 0;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.7rem, min(6vw, 7vh), 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #ededed;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+}
+
+/* Long-form reading: ~68 characters a line, generous leading. */
+.prose {
+    padding-top: clamp(1.2rem, 3vh, 1.8rem);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.98rem, 1.6vw, 1.06rem);
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.78);
+    overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table {
+    margin: 0 0 1.25em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+    margin: 2em 0 0.7em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #ededed;
+    scroll-margin-top: 1rem;
+}
+
+.prose h2 {
+    font-size: 1.5em;
+}
+
+.prose h3 {
+    font-size: 1.22em;
+}
+
+.prose h4 {
+    font-size: 1.05em;
+}
+
+.prose strong {
+    color: #ededed;
+}
+
+.prose a {
+    color: #ededed;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 0.2em;
+}
+
+.prose a:hover,
+.prose a:focus-visible {
+    color: #fff;
+    text-decoration-color: #fff;
+    outline: none;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.4em;
+}
+
+/* Tailwind's reset removes list markers; posts need them back. */
+.prose ul {
+    list-style: disc;
+}
+
+.prose ol {
+    list-style: decimal;
+}
+
+.prose li::marker {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.prose li + li {
+    margin-top: 0.35em;
+}
+
+.prose blockquote {
+    padding-left: 1em;
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.prose hr {
+    margin: 2.2em 0;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prose :not(pre) > code {
+    padding: 0.12em 0.35em;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.86em;
+    color: #ededed;
+}
+
+.prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.92em;
+}
+
+.prose th,
+.prose td {
+    padding: 0.5em 0.8em;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: left;
+}
+
+/* Code blocks: Shiki's colours on the site's matte surface. */
+.code {
+    margin: 0 0 1.4em;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0f0f0f;
+}
+
+.code pre {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    background: transparent !important;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.84em;
+    line-height: 1.6;
+}
+
+.postTags {
+    margin-top: 2rem;
+}
+
+/* ---------- back link ---------- */
+
+.back {
+    flex: none;
+    padding-top: clamp(1rem, 3vh, 1.6rem);
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.backLink {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.58rem, 1.1vw, 0.68rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+    color: #fff;
+    outline: none;
+}
+
+/* ---------- short / tiny screens (landscape phones, 320 × 320) ---------- */
+/* Pinning the intro above an inner scroll box leaves almost no room on a
+   short screen, so here the whole area under the head scrolls instead. */
+
+@media (max-height: 520px), (max-width: 360px) {
+    .stage {
+        margin: 8px;
+        height: calc(100dvh - 16px);
+        padding: 0.6rem 0.75rem;
+    }
+
+    .head {
+        padding-bottom: 0.4rem;
+    }
+
+    .body {
+        gap: 0.9rem;
+        padding-top: 0.7rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+
+    .scrollArea {
+        flex: none;
+        overflow: visible;
+        gap: 1rem;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .intro {
+        margin-top: 0.5rem;
+    }
+}

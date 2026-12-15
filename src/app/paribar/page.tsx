@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "./ss-paribar.module.css";
+
+// A family page: reachable by link, but kept out of search results.
+export const metadata: Metadata = {
+  title: "Paribar — S Soumyakanta",
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+};
 
 const ENTRIES = [
   {

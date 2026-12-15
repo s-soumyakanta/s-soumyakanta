@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { Inter as FontSans, JetBrains_Mono as FontMono } from "next/font/google";
 
@@ -21,9 +22,17 @@ const fontMono = FontMono({
   preload: true,
 });
 
+const DESCRIPTION =
+  "Soumya (S Soumyakanta) - Versatile full stack developer specializing in React, Next.js, Node.js, and Golang from Bhubaneswar, India. Creating responsive web applications with modern technologies.";
+
 export const metadata: Metadata = {
+  // Resolves relative URLs (preview image, canonicals) to the live domain.
+  metadataBase: new URL(SITE_URL),
   title: "S Soumyakanta | Full Stack Developer",
-  description: "Soumya (S Soumyakanta) - Versatile full stack developer specializing in React, Next.js, Node.js, and Golang from Bhubaneswar, India. Creating responsive web applications with modern technologies.",
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -38,8 +47,37 @@ export const metadata: Metadata = {
     },
   },
   keywords: "Soumya, S Soumyakanta, full stack developer, React developer, Next.js, Node.js, Golang, Go programming, web development, Bhubaneswar, frontend developer, backend developer",
-  // Add viewport metadata to help with responsive design
-  viewport: "width=device-width, initial-scale=1, shrink-to-fit=no",
+  // Defaults for link previews; pages that set their own openGraph must
+  // repeat the image, because Next replaces (not merges) the object.
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    url: "/",
+    title: "S Soumyakanta | Full Stack Developer",
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@s_soumyakanta",
+    creator: "@s_soumyakanta",
+    images: [OG_IMAGE.url],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: { url: "/favicon/apple-touch-icon.png", sizes: "180x180" },
+  },
+  manifest: "/favicon/site.webmanifest",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({

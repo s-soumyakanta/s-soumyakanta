@@ -126,26 +126,37 @@
 
 /* ---------- buttons ---------- */
 
+/* Three across; below 480px, Projects and Blog share a row and
+   Get in touch takes the full width under them. */
 .actions {
-    display: flex;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.6rem;
     width: 100%;
-    max-width: clamp(18rem, 42vw, 22.5rem);
+    max-width: clamp(18rem, 46vw, 29rem);
+}
+
+@media (max-width: 480px) {
+    .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btnSolid {
+        grid-column: 1 / -1;
+    }
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 1 1 0;
     min-width: 0;
-    padding: clamp(0.7rem, 1.8vh, 0.9rem) clamp(0.5rem, 2.4vw, 1.5rem);
+    padding: clamp(0.7rem, 1.8vh, 0.9rem) clamp(0.4rem, 1.2vw, 1rem);
     border: 1px solid #ededed;
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: clamp(0.6rem, 1.1vw, 0.72rem);
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
     text-decoration: none;
@@ -190,7 +201,7 @@
     justify-content: space-between;
     gap: 1rem;
     width: 100%;
-    max-width: clamp(18rem, 42vw, 22.5rem);
+    max-width: clamp(18rem, 46vw, 29rem);
     padding: clamp(0.65rem, 1.6vh, 0.8rem) 0.6rem clamp(0.65rem, 1.6vh, 0.8rem) 0.95rem;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.14);

@@ -24,6 +24,9 @@ export default function Landing() {
               <Link className={`${styles.btn} ${styles.btnGhost}`} href="/projects">
                 Projects
               </Link>
+              <Link className={`${styles.btn} ${styles.btnGhost}`} href="/blog">
+                Blog
+              </Link>
               <Link className={`${styles.btn} ${styles.btnSolid}`} href="/contact">
                 Get in touch
               </Link>
