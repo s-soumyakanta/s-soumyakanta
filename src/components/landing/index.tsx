@@ -2,7 +2,6 @@ import Link from "next/link";
 import styles from "./index.module.css";
 
 const NAME = "S Soumyakanta";
-const EMAIL = "contact@s-soumyakanta.com";
 
 export default function Landing() {
   return (
@@ -31,13 +30,6 @@ export default function Landing() {
                 Get in touch
               </Link>
             </nav>
-
-            <a className={styles.email} href={`mailto:${EMAIL}`}>
-              <span className={styles.emailText}>{EMAIL}</span>
-              <span className={styles.emailSend} aria-hidden="true">
-                Mail
-              </span>
-            </a>
           </div>
         </div>
       </div>

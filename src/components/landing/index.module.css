@@ -98,7 +98,7 @@
     color: #ededed;
 }
 
-/* Buttons + email field sit together directly under the name band. */
+/* The buttons sit directly under the name band. */
 .meta {
     margin-bottom: auto;
     width: 100%;
@@ -133,7 +133,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.6rem;
     width: 100%;
-    max-width: clamp(18rem, 46vw, 29rem);
+    max-width: clamp(21rem, 46vw, 29rem);
 }
 
 @media (max-width: 480px) {
@@ -193,56 +193,6 @@
     border-color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---------- email field ---------- */
-
-.email {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    max-width: clamp(18rem, 46vw, 29rem);
-    padding: clamp(0.65rem, 1.6vh, 0.8rem) 0.6rem clamp(0.65rem, 1.6vh, 0.8rem) 0.95rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    text-decoration: none;
-    transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.email:hover,
-.email:focus-visible {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.4);
-    outline: none;
-}
-
-.emailText {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.66rem, 1.2vw, 0.8rem);
-    letter-spacing: 0.06em;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.emailSend {
-    flex: none;
-    padding: 0.3rem 0.55rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.14);
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.55rem, 1vw, 0.62rem);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
-}
-
-.email:hover .emailSend,
-.email:focus-visible .emailSend,
-.email:hover .emailText {
-    color: #fff;
-}
-
 /* ---------- tiny screens (e.g. 320 × 320, watches, split view) ---------- */
 
 @media (max-width: 360px), (max-height: 420px) {
@@ -266,13 +216,5 @@
     .btn {
         padding: 0.65rem 0.4rem;
         letter-spacing: 0.12em;
-    }
-
-    .email {
-        padding: 0.6rem 0.4rem 0.6rem 0.7rem;
-    }
-
-    .emailText {
-        letter-spacing: 0.02em;
     }
 }
