@@ -1,5 +1,6 @@
 /* Contact surface — same matte, hairline-driven language as the landing page.
-   Locked to the viewport: no scrolling at any size. */
+   The frame is locked to the viewport; everything below the head scrolls
+   inside it when the screen is too small to show the form whole. */
 
 .root {
     position: fixed;
@@ -109,6 +110,18 @@
     flex-direction: column;
     gap: clamp(0.9rem, 2.4vh, 1.6rem);
     padding-top: clamp(0.9rem, 2.4vh, 1.6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
 }
 
 /* On a wide monitor the frame still runs to the viewport edges, but the content
@@ -135,8 +148,9 @@
 }
 
 .cols {
-    flex: 1;
-    min-height: 0;
+    /* Never shrinks below its content: when space runs out, .body scrolls
+       instead of the fields being squeezed to nothing. */
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     gap: clamp(1rem, 3vh, 2rem);
@@ -170,15 +184,14 @@
     /* Claims the leftover vertical space in .cols (aside is flex: none)
        so the message field below grows into it instead of that space
        collecting as dead air under the aside column. */
-    flex: 1;
+    flex: 1 0 auto;
 }
 
 .form {
     display: flex;
     flex-direction: column;
     gap: clamp(0.6rem, 1.8vh, 1.2rem);
-    min-height: 0;
-    flex: 1;
+    flex: 1 0 auto;
 }
 
 .field {
@@ -197,12 +210,12 @@
     left: -9999px;
 }
 
-/* The message field absorbs whatever vertical space is left over, which is what
-   keeps the page from ever needing to scroll — capped so it doesn't balloon on
-   tall screens. */
+/* The message field absorbs leftover vertical space on roomy screens, capped so
+   it doesn't balloon; on small screens it keeps a usable minimum and the body
+   scrolls instead. */
 .messageField {
-    flex: 1;
-    min-height: 0;
+    flex: 1 0 auto;
+    min-height: 6.5rem;
     max-height: min(40vh, 15rem);
 }
 
@@ -231,7 +244,7 @@
 
 .textarea {
     flex: 1;
-    min-height: 2.5rem;
+    min-height: 4.5rem;
     resize: none;
     line-height: 1.5;
 }
@@ -245,6 +258,14 @@
 .textarea:focus {
     outline: none;
     border-bottom-color: rgba(255, 255, 255, 0.75);
+}
+
+/* iOS Safari zooms the page in on focus for inputs under 16px. */
+@media (pointer: coarse) {
+    .input,
+    .textarea {
+        font-size: 16px;
+    }
 }
 
 /* Invalid state reads through weight + text, not colour alone. */
@@ -509,8 +530,12 @@
         font-size: 16px;
     }
 
+    .messageField {
+        min-height: 5rem;
+    }
+
     .textarea {
-        min-height: 1.3rem;
+        min-height: 3rem;
     }
 
     .actions {
@@ -549,5 +574,41 @@
        same call as the existing <=420px rule already makes. */
     .arrow {
         display: none;
+    }
+}
+
+/* ---------- tiny screens (e.g. 320 × 320, watches, split view) ---------- */
+
+@media (max-width: 360px), (max-height: 420px) {
+    .stage {
+        inset: 8px;
+        padding: 0.6rem;
+    }
+
+    .tick {
+        width: 7px;
+        height: 7px;
+    }
+
+    .head {
+        padding-bottom: 0.4rem;
+    }
+
+    .body {
+        gap: 0.6rem;
+        padding-top: 0.6rem;
+    }
+
+    .title {
+        font-size: 1.35rem;
+    }
+
+    .form {
+        gap: 0.55rem;
+    }
+
+    .submit {
+        width: 100%;
+        padding: 0.65rem 1rem;
     }
 }

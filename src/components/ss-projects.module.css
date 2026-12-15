@@ -239,6 +239,8 @@
     align-items: center;
     gap: 0.4rem;
     align-self: flex-start;
+    max-width: 100%;
+    flex-wrap: wrap;
     margin-top: 0.4rem;
     padding: clamp(0.5rem, 1.4vh, 0.75rem) clamp(1.2rem, 3.5vw, 1.9rem);
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -305,7 +307,7 @@
 
 .certBtn {
     flex: 1 1 auto;
-    min-width: 9rem;
+    min-width: min(9rem, 100%);
     text-align: center;
     padding: clamp(0.5rem, 1.4vh, 0.7rem) 1rem;
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -362,4 +364,43 @@
 .backLink:focus-visible {
     color: #fff;
     outline: none;
+}
+
+/* ---------- short / tiny screens (landscape phones, 320 × 320) ---------- */
+/* Pinning the intro above an inner scroll box leaves almost no room on a
+   short screen, so here the whole area under the head scrolls instead. */
+
+@media (max-height: 520px), (max-width: 360px) {
+    .stage {
+        margin: 8px;
+        height: calc(100dvh - 16px);
+        padding: 0.6rem 0.75rem;
+    }
+
+    .head {
+        padding-bottom: 0.4rem;
+    }
+
+    .body {
+        gap: 0.9rem;
+        padding-top: 0.7rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+
+    .scrollArea {
+        flex: none;
+        overflow: visible;
+        gap: 1rem;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .intro {
+        margin-top: 0.5rem;
+    }
 }

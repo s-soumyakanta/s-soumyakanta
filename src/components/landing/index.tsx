@@ -17,21 +17,24 @@ export default function Landing() {
 
         <div className={styles.main}>
           <h1 className={styles.name}>{NAME}</h1>
+          <p className={styles.tagline}>Full Stack Developer</p>
 
           <div className={styles.meta}>
-            <a className={styles.email} href={`mailto:${EMAIL}`}>
-              {EMAIL}
-            </a>
-
-            <nav className={styles.links} aria-label="Pages">
-              <Link className={styles.link} href="/projects">
-                Projects 
+            <nav className={styles.actions} aria-label="Pages">
+              <Link className={`${styles.btn} ${styles.btnGhost}`} href="/projects">
+                Projects
               </Link>
-              <Link className={styles.link} href="/contact">
-                Contact
+              <Link className={`${styles.btn} ${styles.btnSolid}`} href="/contact">
+                Get in touch
               </Link>
-    
             </nav>
+
+            <a className={styles.email} href={`mailto:${EMAIL}`}>
+              <span className={styles.emailText}>{EMAIL}</span>
+              <span className={styles.emailSend} aria-hidden="true">
+                Mail
+              </span>
+            </a>
           </div>
         </div>
       </div>

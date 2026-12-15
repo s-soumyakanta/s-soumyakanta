@@ -67,17 +67,26 @@
 
 /* ---------- centre band ---------- */
 
+/* Centred with auto margins rather than justify-content so that, on a screen
+   too short for the content, it scrolls from the top instead of clipping. */
 .main {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding: 0.75rem 0;
+}
+
+.main::-webkit-scrollbar {
+    display: none;
 }
 
 .name {
-    margin: 0;
+    margin: auto 0 0;
     padding: clamp(0.7rem, 2.4vh, 1.6rem) clamp(0.5rem, 2vw, 1.5rem);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: clamp(1.9rem, min(9.6vw, 14vh), 7.5rem);
@@ -89,8 +98,10 @@
     color: #ededed;
 }
 
-/* Email + page links sit together directly under the name band. */
+/* Buttons + email field sit together directly under the name band. */
 .meta {
+    margin-bottom: auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -99,44 +110,158 @@
     text-align: center;
 }
 
-.email {
+
+/* ---------- tagline ---------- */
+
+.tagline {
+    margin: 0;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.68rem, 1.35vw, 0.88rem);
-    letter-spacing: 0.12em;
+    font-size: clamp(0.62rem, 1.3vw, 0.82rem);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
     white-space: nowrap;
-    color: rgba(255, 255, 255, 0.62);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- buttons ---------- */
+
+.actions {
+    display: flex;
+    align-items: stretch;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: clamp(18rem, 42vw, 22.5rem);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: clamp(0.7rem, 1.8vh, 0.9rem) clamp(0.5rem, 2.4vw, 1.5rem);
+    border: 1px solid #ededed;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-    padding-bottom: 0.28rem;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 3px;
+}
+
+.btnSolid {
+    background: #ededed;
+    color: #0a0a0a;
+}
+
+.btnSolid:hover {
+    background: #fff;
+    border-color: #fff;
+}
+
+.btnGhost {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btnGhost:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- email field ---------- */
+
+.email {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: clamp(18rem, 42vw, 22.5rem);
+    padding: clamp(0.65rem, 1.6vh, 0.8rem) 0.6rem clamp(0.65rem, 1.6vh, 0.8rem) 0.95rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .email:hover,
 .email:focus-visible {
-    color: #fff;
-    border-bottom-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
     outline: none;
 }
 
-/* ---------- page links ---------- */
-
-.links {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.9rem, 2.4vw, 1.4rem);
-}
-
-.link {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.6rem, 1.1vw, 0.72rem);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+.emailText {
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    color: rgba(255, 255, 255, 0.55);
-    text-decoration: none;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.66rem, 1.2vw, 0.8rem);
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.7);
 }
 
-.link:hover,
-.link:focus-visible {
+.emailSend {
+    flex: none;
+    padding: 0.3rem 0.55rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.55rem, 1vw, 0.62rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.email:hover .emailSend,
+.email:focus-visible .emailSend,
+.email:hover .emailText {
     color: #fff;
-    outline: none;
+}
+
+/* ---------- tiny screens (e.g. 320 × 320, watches, split view) ---------- */
+
+@media (max-width: 360px), (max-height: 420px) {
+    .stage {
+        inset: 8px;
+    }
+
+    .name {
+        padding: 0.5rem;
+    }
+
+    .meta {
+        gap: 0.7rem;
+        padding: 0.6rem 0.75rem 0;
+    }
+
+    .actions {
+        gap: 0.45rem;
+    }
+
+    .btn {
+        padding: 0.65rem 0.4rem;
+        letter-spacing: 0.12em;
+    }
+
+    .email {
+        padding: 0.6rem 0.4rem 0.6rem 0.7rem;
+    }
+
+    .emailText {
+        letter-spacing: 0.02em;
+    }
 }

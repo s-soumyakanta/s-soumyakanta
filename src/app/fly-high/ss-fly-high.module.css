@@ -439,3 +439,57 @@
     letter-spacing: 0.1em;
     color: rgba(255, 255, 255, 0.4);
 }
+
+/* ---------- short / tiny screens (landscape phones, 320 × 320) ---------- */
+/* Pinning the intro above an inner scroll box leaves almost no room on a
+   short screen, so here the whole area under the head scrolls instead. */
+
+@media (max-height: 520px), (max-width: 360px) {
+    .stage {
+        margin: 8px;
+        height: calc(100dvh - 16px);
+        padding: 0.6rem 0.75rem;
+    }
+
+    .head {
+        padding-bottom: 0.4rem;
+    }
+
+    .body {
+        gap: 0.9rem;
+        padding-top: 0.7rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    }
+
+    .scrollArea {
+        flex: none;
+        overflow: visible;
+        gap: 1rem;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .intro {
+        margin-top: 0.5rem;
+    }
+
+    .bar {
+        margin-top: 0.6rem;
+    }
+
+    /* Tabs stay reachable while the topic list scrolls under them. */
+    .tabs {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    .panelHead {
+        gap: 0.6rem;
+    }
+}
