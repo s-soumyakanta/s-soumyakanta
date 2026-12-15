@@ -1,8 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import styles from "./ss-projects.module.css";
 
-const PROJECT_URL = "https://touchtyping.online";
+const SITE = "https://www.touchtyping.online";
+const CERTIFICATION_URL = `${SITE}/certification`;
+const MY_CERTIFICATE_URL = `${SITE}/certificate/32df9b82-6d28-4658-a6c4-ae6549ff36d8`;
 
 export default function SSProjects() {
   return (
@@ -25,66 +26,86 @@ export default function SSProjects() {
         <div className={styles.body}>
           <div className={styles.introBlock}>
             <h1 className={styles.title}>Projects</h1>
-            <p className={styles.intro}>
-              Things I&apos;ve built and maintain.
-            </p>
+            <p className={styles.intro}>Things I&apos;ve built and maintain.</p>
           </div>
 
           <div className={styles.scrollArea}>
-            <article className={styles.project}>
-              <div className={styles.projectInfo}>
-                <p className={styles.projectEyebrow}>01 — Web platform</p>
-                <h2 className={styles.projectName}>Touch Typing Online</h2>
+            <article className={styles.project} aria-labelledby="project-touchtyping">
+              <div className={styles.info}>
+                <div className={styles.identity}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, served as-is */}
+                  <img
+                    className={styles.icon}
+                    src="/images/projects/touchtyping-icon.png"
+                    alt=""
+                    width={44}
+                    height={44}
+                  />
+                  <div>
+                    <h2 id="project-touchtyping" className={styles.name}>
+                      Touch Typing Online
+                    </h2>
+                    <a
+                      className={styles.domain}
+                      href={SITE}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      touchtyping.online
+                    </a>
+                  </div>
+                </div>
 
                 <p className={styles.desc}>
-                  Learn to type, practice with real tests, and earn a free typing
-                  certificate.
+                  Learn to type, practice with real tests, and earn a free typing certificate.
                 </p>
 
-                <Link
-                  className={styles.cta}
-                  href={PROJECT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit www.touchtyping.online
-                  <span className={styles.arrow} aria-hidden="true">
-                    &#8599;
-                  </span>
-                </Link>
+                <div className={styles.actions}>
+                  <a
+                    className={`${styles.btn} ${styles.btnSolid}`}
+                    href={SITE}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Visit site
+                  </a>
+                  <a
+                    className={`${styles.btn} ${styles.btnGhost}`}
+                    href={CERTIFICATION_URL}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Get a free certificate
+                  </a>
+                </div>
               </div>
 
-              <div className={styles.certWrap}>
-                <p className={styles.certLabel}>touchtyping.online/certification</p>
-                <div className={styles.certFrame}>
-                  <Image
+              {/* My own certificate, linked to its live page on touchtyping.online,
+                  with descriptive alt text so the image helps the product's search. */}
+              <figure className={styles.cert}>
+                <a
+                  className={styles.certFrame}
+                  href={MY_CERTIFICATE_URL}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, served as-is */}
+                  <img
                     className={styles.certImage}
                     src="/touch-typing-certificate-s-soumyakanta.png"
-                    alt="Typing speed certificate from Touch Typing Online, showing words-per-minute and accuracy score, awarded free on completing a typing test"
-                    loading="lazy"
+                    alt="S Soumyakanta's typing certificate from Touch Typing Online: 31 words per minute at 100% accuracy"
                     width={392}
                     height={272}
+                    loading="lazy"
                   />
-                </div>
-                <div className={styles.certActions}>
-                  <Link
-                    className={`${styles.certBtn} ${styles.certBtnSecondary}`}
-                    href="https://www.touchtyping.online/certificate/32df9b82-6d28-4658-a6c4-ae6549ff36d8"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View Certificate
-                  </Link>
-                  <Link
-                    className={`${styles.certBtn} ${styles.certBtnPrimary}`}
-                    href="https://www.touchtyping.online/certification"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Get a Free Certificate
-                  </Link>
-                </div>
-              </div>
+                </a>
+                <figcaption className={styles.caption}>
+                  <span>My typing certificate</span>
+                  <a href={MY_CERTIFICATE_URL} target="_blank" rel="noopener">
+                    View it live <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </figcaption>
+              </figure>
             </article>
 
             <div className={styles.back}>

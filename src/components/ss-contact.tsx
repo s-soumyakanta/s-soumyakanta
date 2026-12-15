@@ -1,14 +1,15 @@
 import Link from "next/link";
+import CopyEmail from "./copy-email";
 import styles from "./ss-contact.module.css";
 
 const EMAIL = "contact@s-soumyakanta.com";
 
-const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/s-soumyakanta" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/s-soumyakanta" },
-  { label: "X", href: "https://twitter.com/s_soumyakanta" },
-  { label: "Bluesky", href: "https://bsky.app/profile/s-soumyakanta.com" },
-  { label: "YouTube", href: "https://youtube.com/@s-soumyakanta" },
+const PROFILES = [
+  { label: "GitHub", handle: "s-soumyakanta", href: "https://github.com/s-soumyakanta" },
+  { label: "LinkedIn", handle: "in/s-soumyakanta", href: "https://www.linkedin.com/in/s-soumyakanta" },
+  { label: "X", handle: "@s_soumyakanta", href: "https://twitter.com/s_soumyakanta" },
+  { label: "Bluesky", handle: "s-soumyakanta.com", href: "https://bsky.app/profile/s-soumyakanta.com" },
+  { label: "YouTube", handle: "@s-soumyakanta", href: "https://youtube.com/@s-soumyakanta" },
 ];
 
 export default function SSContact() {
@@ -30,33 +31,42 @@ export default function SSContact() {
         </div>
 
         <div className={styles.body}>
-          <div className={styles.introBlock}>
-            <h1 className={styles.title}>Contact</h1>
-            <p className={styles.intro}>
-              Have a project or a question? Email me and I&apos;ll reply.
-            </p>
-          </div>
+          <div className={styles.layout}>
+            <section className={styles.primary} aria-labelledby="contact-title">
+              <h1 id="contact-title" className={styles.title}>
+                Contact
+              </h1>
+              <p className={styles.intro}>
+                Have a project, a role or a question? Email is the best way to reach me.
+              </p>
 
-          <div className={styles.scrollArea}>
-            <a className={styles.email} href={`mailto:${EMAIL}`}>
-              <span className={styles.emailText}>{EMAIL}</span>
-              <span className={styles.emailSend} aria-hidden="true">
-                Mail
-              </span>
-            </a>
+              <a className={styles.address} href={`mailto:${EMAIL}`}>
+                {EMAIL}
+              </a>
 
-            <div>
-              <h2 className={styles.label}>Elsewhere</h2>
-              <ul className={styles.socials}>
-                {SOCIALS.map((social) => (
-                  <li key={social.href} className={styles.socialItem}>
+              <div className={styles.actions}>
+                <a className={`${styles.btn} ${styles.btnSolid}`} href={`mailto:${EMAIL}`}>
+                  Send an email
+                </a>
+                <CopyEmail email={EMAIL} className={`${styles.btn} ${styles.btnGhost}`} />
+              </div>
+            </section>
+
+            <section className={styles.secondary} aria-labelledby="profiles-title">
+              <h2 id="profiles-title" className={styles.label}>
+                Profiles
+              </h2>
+              <ul className={styles.profiles}>
+                {PROFILES.map((profile) => (
+                  <li key={profile.href}>
                     <a
-                      className={styles.socialLink}
-                      href={social.href}
+                      className={styles.profile}
+                      href={profile.href}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {social.label}
+                      <span className={styles.profileName}>{profile.label}</span>
+                      <span className={styles.profileHandle}>{profile.handle}</span>
                       <span className={styles.arrow} aria-hidden="true">
                         &#8599;
                       </span>
@@ -64,13 +74,13 @@ export default function SSContact() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
+          </div>
 
-            <div className={styles.back}>
-              <Link className={styles.backLink} href="/">
-                &larr; Back home
-              </Link>
-            </div>
+          <div className={styles.back}>
+            <Link className={styles.backLink} href="/">
+              &larr; Back home
+            </Link>
           </div>
         </div>
       </div>

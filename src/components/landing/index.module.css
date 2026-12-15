@@ -126,24 +126,18 @@
 
 /* ---------- buttons ---------- */
 
-/* Three across; below 480px, Projects and Blog share a row and
-   Get in touch takes the full width under them. */
+/* One hairline bar split into three equal cells, so the row reads as a
+   single control at every width instead of three loose boxes. */
 .actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
     width: 100%;
-    max-width: clamp(21rem, 46vw, 29rem);
+    max-width: clamp(18rem, 40vw, 26rem);
+    border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
-@media (max-width: 480px) {
-    .actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .btnSolid {
-        grid-column: 1 / -1;
-    }
+.actions > .btn + .btn {
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .btn {
@@ -151,8 +145,8 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    padding: clamp(0.7rem, 1.8vh, 0.9rem) clamp(0.4rem, 1.2vw, 1rem);
-    border: 1px solid #ededed;
+    padding: clamp(0.75rem, 1.8vh, 0.95rem) 0.4rem;
+    border: 0;
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: clamp(0.6rem, 1.1vw, 0.72rem);
     font-weight: 500;
@@ -169,7 +163,7 @@
 
 .btn:focus-visible {
     outline: 1px solid #fff;
-    outline-offset: 3px;
+    outline-offset: -4px;
 }
 
 .btnSolid {
@@ -179,18 +173,20 @@
 
 .btnSolid:hover {
     background: #fff;
-    border-color: #fff;
+}
+
+.btnSolid:focus-visible {
+    outline-color: #0a0a0a;
 }
 
 .btnGhost {
     background: transparent;
     color: rgba(255, 255, 255, 0.8);
-    border-color: rgba(255, 255, 255, 0.28);
 }
 
 .btnGhost:hover {
     color: #fff;
-    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.06);
 }
 
 /* ---------- tiny screens (e.g. 320 × 320, watches, split view) ---------- */
@@ -209,9 +205,6 @@
         padding: 0.6rem 0.75rem 0;
     }
 
-    .actions {
-        gap: 0.45rem;
-    }
 
     .btn {
         padding: 0.65rem 0.4rem;

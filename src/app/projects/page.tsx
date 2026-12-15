@@ -32,7 +32,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Touch Typing Online",
-  url: "https://touchtyping.online",
+  url: "https://www.touchtyping.online/",
+  image: "https://www.s-soumyakanta.com/touch-typing-certificate-s-soumyakanta.png",
+  screenshot: "https://www.s-soumyakanta.com/touch-typing-certificate-s-soumyakanta.png",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Any (Web)",
   description:

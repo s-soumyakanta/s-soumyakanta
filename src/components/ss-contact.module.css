@@ -1,5 +1,6 @@
-/* Contact — same matte, hairline frame as the other pages: the email is the
-   one action, social links sit below it. */
+/* Contact — same matte, hairline frame as the other pages. Wide screens:
+   email and its actions on the left, profiles on the right, centred in the
+   frame. Narrow screens: one column. Everything under the head scrolls. */
 
 .root {
     position: relative;
@@ -109,8 +110,11 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: clamp(1.4rem, 4vh, 2.4rem);
     padding-top: clamp(1rem, 3vh, 1.8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 
 @media (min-width: 1200px) {
@@ -121,41 +125,35 @@
     }
 }
 
-.introBlock {
-    flex: none;
+/* Auto margins centre the layout vertically when there's room and let the
+   body scroll from the top when there isn't. */
+.layout {
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6vh, 3rem);
+    padding-bottom: clamp(1.4rem, 4vh, 2.4rem);
 }
 
-.scrollArea {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(1.4rem, 4vh, 2.4rem);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+@media (min-width: 900px) {
+    .layout {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(3rem, 7vw, 6rem);
+    }
+
+    .secondary {
+        padding-left: clamp(2rem, 4vw, 3rem);
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
 }
 
-.scrollArea::-webkit-scrollbar {
-    width: 6px;
-}
-
-.scrollArea::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.scrollArea::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.16);
-}
-
-.scrollArea::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
+/* ---------- primary: email ---------- */
 
 .title {
     margin: 0;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    font-size: clamp(1.6rem, min(7vw, 8vh), 3.4rem);
+    font-size: clamp(1.8rem, min(7vw, 9vh), 4rem);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -164,105 +162,149 @@
 
 .intro {
     margin: 0.9rem 0 0;
-    max-width: 46rem;
+    max-width: 34rem;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    font-size: clamp(0.85rem, 1.6vw, 1.02rem);
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.62);
+    text-wrap: pretty; /* no single word left alone on the last line */
 }
 
-
-/* ---------- email ---------- */
-
-.email {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    max-width: 30rem;
-    padding: clamp(0.8rem, 2vh, 1rem) 0.6rem clamp(0.8rem, 2vh, 1rem) 1rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+.address {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: clamp(1.4rem, 4vh, 2.2rem);
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(1.1rem, 3.2vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    color: #ededed;
     text-decoration: none;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.email:hover,
-.email:focus-visible {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.4);
+.address:hover,
+.address:focus-visible {
+    color: #fff;
+    border-bottom-color: #fff;
     outline: none;
 }
 
-.emailText {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.72rem, 1.5vw, 0.92rem);
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.8);
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    max-width: 26rem;
+    margin-top: clamp(1.2rem, 3vh, 1.6rem);
 }
 
-.emailSend {
-    flex: none;
-    padding: 0.3rem 0.6rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.14);
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0 0.8rem;
+    border: 1px solid #ededed;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.55rem, 1vw, 0.62rem);
-    letter-spacing: 0.18em;
+    font-size: clamp(0.6rem, 1.1vw, 0.7rem);
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.email:hover .emailText,
-.email:hover .emailSend,
-.email:focus-visible .emailSend {
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 3px;
+}
+
+.btnSolid {
+    background: #ededed;
+    color: #0a0a0a;
+}
+
+.btnSolid:hover {
+    background: #fff;
+    border-color: #fff;
+}
+
+.btnGhost {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btnGhost:hover {
     color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---------- socials ---------- */
+/* ---------- secondary: profiles ---------- */
 
 .label {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.7rem;
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: clamp(0.55rem, 1.1vw, 0.62rem);
     font-weight: 400;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(255, 255, 255, 0.5);
 }
 
-.socials {
-    max-width: 30rem;
+.profiles {
     margin: 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.socialItem {
+.profiles li {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.socialLink {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: clamp(0.55rem, 1.6vh, 0.8rem) 0.1rem;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: clamp(0.62rem, 1.2vw, 0.72rem);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+.profile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: clamp(0.7rem, 1.8vh, 0.9rem) 0.2rem;
     text-decoration: none;
+    transition: background 0.2s ease;
 }
 
-.socialLink:hover,
-.socialLink:focus-visible {
-    color: #fff;
+.profile:hover,
+.profile:focus-visible {
+    background: rgba(255, 255, 255, 0.03);
     outline: none;
+}
+
+.profileName {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 500;
+    color: #ededed;
+}
+
+.profileHandle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: clamp(0.64rem, 1.1vw, 0.74rem);
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.45);
 }
 
 .arrow {
@@ -270,9 +312,14 @@
     color: rgba(255, 255, 255, 0.3);
 }
 
-.socialLink:hover .arrow,
-.socialLink:focus-visible .arrow {
-    color: rgba(255, 255, 255, 0.8);
+.profile:hover .profileHandle,
+.profile:focus-visible .profileHandle {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.profile:hover .arrow,
+.profile:focus-visible .arrow {
+    color: #fff;
 }
 
 /* ---------- back link ---------- */
@@ -280,7 +327,6 @@
 .back {
     flex: none;
     padding-top: clamp(1rem, 3vh, 1.6rem);
-    margin-top: auto;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -300,8 +346,6 @@
 }
 
 /* ---------- short / tiny screens (landscape phones, 320 × 320) ---------- */
-/* Pinning the intro above an inner scroll box leaves almost no room on a
-   short screen, so here the whole area under the head scrolls instead. */
 
 @media (max-height: 520px), (max-width: 360px) {
     .stage {
@@ -315,18 +359,12 @@
     }
 
     .body {
-        gap: 0.9rem;
-        padding-top: 0.7rem;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+        padding-top: 0.8rem;
     }
 
-    .scrollArea {
-        flex: none;
-        overflow: visible;
-        gap: 1rem;
+    .layout {
+        gap: 1.4rem;
+        padding-bottom: 1rem;
     }
 
     .title {
@@ -335,5 +373,32 @@
 
     .intro {
         margin-top: 0.5rem;
+    }
+
+    .address {
+        margin-top: 1rem;
+    }
+
+    .actions {
+        margin-top: 0.9rem;
+    }
+
+    .btn {
+        min-height: 2.5rem;
+    }
+}
+
+/* Very narrow: buttons stack, handles give way to names. */
+@media (max-width: 360px) {
+    .actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .profileHandle {
+        display: none;
     }
 }

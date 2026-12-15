@@ -27,7 +27,7 @@ export default function Landing() {
                 Blog
               </Link>
               <Link className={`${styles.btn} ${styles.btnSolid}`} href="/contact">
-                Get in touch
+                Contact
               </Link>
             </nav>
           </div>
