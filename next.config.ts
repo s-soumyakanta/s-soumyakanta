@@ -7,7 +7,10 @@ import type { NextConfig } from "next";
 //   the custom domain is set in the repo's Pages settings.
 // - images are served as-is instead of through Next's image optimizer.
 const nextConfig: NextConfig = {
-  output: "export",
+  // Only for `next build`. In `next dev --turbopack`, export mode makes
+  // /robots.txt and /sitemap.xml fail with "force-static not configured"
+  // even though both set it; the production build handles them fine.
+  output: process.env.NODE_ENV === "production" ? "export" : undefined,
   // Every page becomes <path>/index.html, which is how GitHub Pages serves
   // folders. Without it, /blog.html and the /blog/ folder would collide.
   trailingSlash: true,
