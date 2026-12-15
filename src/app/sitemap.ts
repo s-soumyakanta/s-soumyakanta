@@ -4,7 +4,9 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 import { getPosts } from '@/lib/posts';
 
-// Canonical host is www — next.config.ts permanently redirects the apex to it.
+// Canonical host is www. GitHub Pages redirects the apex to it once the
+// custom domain is set to www.s-soumyakanta.com.
+// Update a page's date below when you change that page's content.
 const BASE_URL = 'https://www.s-soumyakanta.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,18 +15,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
         {
             url: `${BASE_URL}/`,
-            lastModified: new Date('2026-07-26T00:00:00+00:00'),
+            lastModified: new Date('2026-12-15T00:00:00+00:00'),
             changeFrequency: 'yearly',
             priority: 1.0,
         },
         {
             url: `${BASE_URL}/contact/`,
-            lastModified: new Date('2026-07-26T00:00:00+00:00'),
+            lastModified: new Date('2026-12-15T00:00:00+00:00'),
             changeFrequency: 'yearly',
             priority: 0.7,
         },{
             url: `${BASE_URL}/projects/`,
-            lastModified: new Date('2026-08-14T00:00:00+00:00'),
+            lastModified: new Date('2026-12-15T00:00:00+00:00'),
             changeFrequency: 'yearly',
             priority: 0.7,
         },
